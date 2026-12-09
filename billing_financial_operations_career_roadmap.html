@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Billing & Financial Operations Career Roadmap</title>
+  <!-- Google Fonts: IBM Plex Sans, Inter, and IBM Plex Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"IBM Plex Sans"', 'Inter', 'system-ui', 'sans-serif'],
+            mono: ['"IBM Plex Mono"', 'monospace'],
+          },
+          colors: {
+            swiss: {
+              paper: '#F8F9FA',
+              card: '#FFFFFF',
+              ink: '#0F172A',
+              muted: '#475569',
+              border: '#CBD5E1',
+              darkBg: '#0B0F19',
+              darkCard: '#111827',
+              darkBorder: '#1E293B',
+              cobalt: '#1D4ED8',
+              emerald: '#059669'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Swiss grid crisp structural utilities & tabular numerals */
+    body {
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    /* Custom subtle grid background */
+    .swiss-grid-bg {
+      background-size: 24px 24px;
+      background-image: 
+        linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+    }
+    .dark .swiss-grid-bg {
+      background-image: 
+        linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+    }
+    /* Custom checkbox styling */
+    .swiss-checkbox {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 1.25rem;
+      height: 1.25rem;
+      border: 2px solid #64748B;
+      border-radius: 3px;
+      display: inline-grid;
+      place-content: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      flex-shrink: 0;
+    }
+    .dark .swiss-checkbox {
+      border-color: #64748B;
+      background-color: #0F172A;
+    }
+    .swiss-checkbox:checked {
+      background-color: #059669;
+      border-color: #059669;
+    }
+    .swiss-checkbox:checked::before {
+      content: "";
+      width: 0.65rem;
+      height: 0.65rem;
+      clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+      background-color: #FFFFFF;
+    }
+    .swiss-checkbox:focus-visible {
+      outline: 2px solid #1D4ED8;
+      outline-offset: 2px;
+    }
+    /* Smooth progress bar transitions */
+    .progress-fill {
+      transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+  </style>
+</head>
+<body class="bg-swiss-paper text-swiss-ink dark:bg-swiss-darkBg dark:text-slate-100 swiss-grid-bg min-h-screen transition-colors duration-200">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Custom Reset Confirmation Modal (No native confirm() used) -->
+  <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4">
+    <div class="bg-white dark:bg-slate-900 border-2 border-slate-900 dark:border-slate-700 rounded-md max-w-md w-full p-6 shadow-2xl">
+      <div class="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-rose-600 dark:text-rose-400 font-semibold mb-2">
+        <span>System Action // Confirm</span>
+      </div>
+      <h3 class="text-lg font-bold tracking-tight mb-2">Reset All Roadmap Progress?</h3>
+      <p class="text-sm text-slate-600 dark:text-slate-400 mb-6 leading-relaxed">
+        This will clear all checked tasks, weekly application counters, personal notes, and STAR interview story drafts from local storage.
+      </p>
+      <div class="flex items-center justify-end gap-3">
+        <button id="cancel-reset-btn" class="px-4 py-2 text-sm font-medium border border-slate-300 dark:border-slate-700 rounded hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer">
+          Cancel
+        </button>
+        <button id="confirm-reset-btn" class="px-4 py-2 text-sm font-semibold bg-rose-600 text-white rounded hover:bg-rose-700 transition cursor-pointer">
+          Yes, Reset Everything
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Sticky Swiss Header & Progress Dashboard -->
+  <header class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b-2 border-slate-900 dark:border-slate-700">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4">
+      <!-- Row 1: Title, Metadata & Global Actions -->
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pb-4 border-b border-slate-200 dark:border-slate-800">
+        <div>
+          <div class="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-blue-700 dark:text-blue-400 font-semibold mb-1">
+            <span class="inline-block w-2 h-2 bg-emerald-600 rounded-xs"></span>
+            <span>12-Week Execution Grid // Metro Atlanta Target</span>
+          </div>
+          <h1 class="text-xl sm:text-2xl md:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+            Billing & Financial Operations Career Roadmap
+          </h1>
+        </div>
+
+        <!-- Action Toolbar -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="copy-notion-btn" class="inline-flex items-center gap-2 px-3.5 py-2 text-xs sm:text-sm font-semibold bg-slate-900 text-white dark:bg-blue-600 dark:hover:bg-blue-500 hover:bg-slate-800 rounded transition cursor-pointer shadow-xs">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/>
+            </svg>
+            <span>Copy Notion-Ready Markdown</span>
+          </button>
+
+          <button id="open-reset-btn" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+            </svg>
+            <span>Reset Progress</span>
+          </button>
+
+          <button id="theme-toggle-btn" aria-label="Toggle Dark Mode" class="p-2 border border-slate-300 dark:border-slate-700 rounded hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer text-slate-700 dark:text-slate-300">
+            <!-- Sun Icon (shown in dark mode) -->
+            <svg id="icon-sun" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+            </svg>
+            <!-- Moon Icon (shown in light mode) -->
+            <svg id="icon-moon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Row 2: Overall Progress Bar & Filter Tabs -->
+      <div class="pt-3 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <!-- Overall Progress Bar -->
+        <div class="flex-1 max-w-xl">
+          <div class="flex items-baseline justify-between mb-1.5">
+            <span class="text-xs font-mono uppercase tracking-wider font-semibold text-slate-600 dark:text-slate-400">
+              Overall Completion
+            </span>
+            <div class="flex items-center gap-2 font-mono text-xs sm:text-sm tabular-nums">
+              <span id="overall-fraction" class="text-slate-600 dark:text-slate-400 font-medium">0 / 16 Tasks</span>
+              <span class="text-slate-300 dark:text-slate-700">|</span>
+              <span id="overall-percent" class="font-bold text-emerald-700 dark:text-emerald-400">0%</span>
+            </div>
+          </div>
+          <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-800 rounded-xs overflow-hidden border border-slate-300 dark:border-slate-700">
+            <div id="overall-progress-bar" class="h-full bg-emerald-600 progress-fill" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Quick Filter Tabs -->
+        <nav aria-label="Roadmap Filters" class="flex items-center gap-1 overflow-x-auto pb-1 md:pb-0">
+          <button data-filter="all" class="filter-tab px-3 py-1.5 text-xs font-mono font-semibold rounded border transition whitespace-nowrap cursor-pointer bg-slate-900 text-white border-slate-900 dark:bg-white dark:text-slate-900 dark:border-white">
+            All Phases
+          </button>
+          <button data-filter="phase-1" class="filter-tab px-3 py-1.5 text-xs font-mono font-medium rounded border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition whitespace-nowrap cursor-pointer">
+            Phase 1 (Weeks 1–3)
+          </button>
+          <button data-filter="phase-2" class="filter-tab px-3 py-1.5 text-xs font-mono font-medium rounded border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition whitespace-nowrap cursor-pointer">
+            Phase 2 (Weeks 4–8)
+          </button>
+          <button data-filter="phase-3" class="filter-tab px-3 py-1.5 text-xs font-mono font-medium rounded border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition whitespace-nowrap cursor-pointer">
+            Phase 3 (Weeks 9–12)
+          </button>
+          <button data-filter="deadlines" class="filter-tab px-3 py-1.5 text-xs font-mono font-medium rounded border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition whitespace-nowrap cursor-pointer">
+            Key Deadlines
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Swiss Grid Workspace -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-8">
+
+    <!-- Section: Interactive Quick Summary Deadlines Card -->
+    <section id="section-deadlines" data-section="deadlines" class="bg-white dark:bg-slate-900 border-2 border-slate-900 dark:border-slate-700 rounded-md shadow-xs overflow-hidden">
+      <div class="bg-slate-900 dark:bg-slate-800 text-white px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <span class="px-2 py-0.5 text-[11px] font-mono uppercase tracking-wider bg-blue-600 text-white rounded-xs font-semibold">
+            Milestones
+          </span>
+          <h2 class="text-base sm:text-lg font-bold tracking-tight">Quick Summary Deadlines</h2>
+        </div>
+        <span id="deadlines-counter" class="text-xs font-mono tabular-nums text-slate-300">
+          0 / 3 Deadlines Met
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-slate-200 dark:divide-slate-800">
+        <!-- Deadline 1 -->
+        <label class="p-5 flex items-start gap-3.5 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition cursor-pointer select-none group">
+          <input type="checkbox" data-task-id="dl-1" class="swiss-checkbox mt-0.5 task-checkbox" />
+          <div class="space-y-1">
+            <div class="text-xs font-mono font-semibold uppercase tracking-wider text-blue-700 dark:text-blue-400">
+              By December 31, 2026
+            </div>
+            <p class="text-sm font-medium text-slate-800 dark:text-slate-200 leading-snug task-text">
+              Finish Intuit certification + build 1 AR/Billing Power BI dashboard.
+            </p>
+          </div>
+        </label>
+
+        <!-- Deadline 2 -->
+        <label class="p-5 flex items-start gap-3.5 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition cursor-pointer select-none group">
+          <input type="checkbox" data-task-id="dl-2" class="swiss-checkbox mt-0.5 task-checkbox" />
+          <div class="space-y-1">
+            <div class="text-xs font-mono font-semibold uppercase tracking-wider text-blue-700 dark:text-blue-400">
+              By January 15, 2027
+            </div>
+            <p class="text-sm font-medium text-slate-800 dark:text-slate-200 leading-snug task-text">
+              Finish non-IT resume + start applying to Metro Atlanta Billing, AR, and Payment Ops roles.
+            </p>
+          </div>
+        </label>
+
+        <!-- Deadline 3 -->
+        <label class="p-5 flex items-start gap-3.5 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition cursor-pointer select-none group">
+          <input type="checkbox" data-task-id="dl-3" class="swiss-checkbox mt-0.5 task-checkbox" />
+          <div class="space-y-1">
+            <div class="text-xs font-mono font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+              By March 2027
+            </div>
+            <p class="text-sm font-medium text-slate-800 dark:text-slate-200 leading-snug task-text">
+              Start your new non-IT financial operations role.
+            </p>
+          </div>
+        </label>
+      </div>
+    </section>
+
+    <!-- Phases Container -->
+    <div id="phases-container" class="space-y-8">
+      <!-- Rendered dynamically via structured state so every checkbox, note, counter, and markdown export stays 100% synchronized -->
+    </div>
+
+  </main>
+
+  <!-- Minimal Swiss Footer -->
+  <footer class="max-w-6xl mx-auto px-4 sm:px-6 py-8 border-t border-slate-200 dark:border-slate-800 text-xs font-mono text-slate-500 dark:text-slate-400 flex flex-col sm:flex-row items-center justify-between gap-2">
+    <span>AUTO-SAVED TO LOCAL BROWSER STORAGE</span>
+    <span>BILLING & FINANCIAL OPERATIONS TRANSITION TRACKER</span>
+  </footer>
+
+  <script>
+    /**
+     * Structured Roadmap Definition
+     * Contains exact phases, goals, subsections, tasks, weekly counters, and STAR story prompts.
+     */
+    const ROADMAP_DATA = {
+      deadlines: [
+        {
+          id: "dl-1",
+          date: "By December 31, 2026",
+          text: "Finish Intuit certification + build 1 AR/Billing Power BI dashboard."
+        },
+        {
+          id: "dl-2",
+          date: "By January 15, 2027",
+          text: "Finish non-IT resume + start applying to Metro Atlanta Billing, AR, and Payment Ops roles."
+        },
+        {
+          id: "dl-3",
+          date: "By March 2027",
+          text: "Start your new non-IT financial operations role."
+        }
+      ],
+      phases: [
+        {
+          id: "phase-1",
+          number: "01",
+          title: "Phase 1: Finish Your Credential & Build Proof (Weeks 1–3)",
+          goal: "Turn your existing skills and print shop billing tasks into verifiable resume proof before you start applying.",
+          subsections: [
+            {
+              title: "Weeks 1–2: Complete the Intuit Bookkeeping / QuickBooks Certification",
+              tasks: [
+                {
+                  id: "p1-t1",
+                  text: "Finish Intuit Level 1 and pass the Intuit Academy Bookkeeping Certification exam (use short YouTube videos like Accounting Stuff only if stuck on a specific module).",
+                  isMilestone: false
+                },
+                {
+                  id: "p1-t2",
+                  text: "Milestone: Add the official Intuit credential to your LinkedIn and resume.",
+                  isMilestone: true
+                }
+              ]
+            },
+            {
+              title: "Week 3: Build One Financial Power BI Dashboard",
+              tasks: [
+                {
+                  id: "p1-t3",
+                  text: "Create a clean Accounts Receivable & Collections Aging Dashboard in Power BI using a sample SQL/Excel dataset (modeling invoicing, payment matching, and overdue follow-ups).",
+                  isMilestone: false
+                },
+                {
+                  id: "p1-t4",
+                  text: "Milestone: Save 2–3 crisp screenshots to a LinkedIn Featured post or portfolio link so hiring managers can see SQL + Power BI + Excel skills immediately.",
+                  isMilestone: true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          id: "phase-2",
+          number: "02",
+          title: "Phase 2: Rebrand Your Resume & Launch Applications (Weeks 4–8)",
+          goal: "Position yourself as a financial/billing operations candidate—not an IT tech or graphic designer—and apply consistently.",
+          subsections: [
+            {
+              title: "Week 4: Overhaul Your Resume & LinkedIn",
+              tasks: [
+                {
+                  id: "p2-t1",
+                  text: "Update print shop job title to Print Production & Billing Coordinator (or Graphic Designer & Accounts Coordinator).",
+                  isMilestone: false
+                },
+                {
+                  id: "p2-t2",
+                  text: "Rewrite experience bullets to lead with quoting, invoicing, portal payment verification, reference-number matching, customer collections follow-ups, vendor procurement, and corporate card reconciliation.",
+                  isMilestone: false
+                },
+                {
+                  id: "p2-t3",
+                  text: "Clean up Education section: list Gwinnett Technical College credential cleanly, highlighting SQL and analytical coursework while removing Cisco/hardware/PC repair jargon and GPA.",
+                  isMilestone: false
+                }
+              ]
+            },
+            {
+              title: "Weeks 5–8: Targeted Job Search (10–15 Quality Applications/Week)",
+              hasAppCounter: true,
+              tasks: [
+                {
+                  id: "p2-t4",
+                  text: "Target Job Titles: Billing Analyst, Accounts Receivable Analyst, Payment Operations Specialist, Revenue Operations Coordinator, Credit & Collections Analyst.",
+                  isMilestone: false
+                },
+                {
+                  id: "p2-t5",
+                  text: "Apply to Fintech & Payments employers (Duluth, Alpharetta, Norcross, Atlanta): Fiserv, Global Payments, Corpay, NCR Voyix, Elavon.",
+                  isMilestone: false
+                },
+                {
+                  id: "p2-t6",
+                  text: "Apply to Distribution, Logistics & Corporate HQs (I-85 / Hwy 316 corridor): Regional wholesale, packaging, construction supply, and healthcare companies needing billing and AR analysts.",
+                  isMilestone: false
+                },
+                {
+                  id: "p2-t7",
+                  text: "Milestone: Line up first-round recruiter screens and technical Excel/SQL assessments.",
+                  isMilestone: true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          id: "phase-3",
+          number: "03",
+          title: "Phase 3: Interview Prep & Leveling Up (Weeks 9–12)",
+          goal: "Convert interviews into an offer, then lock in your next career booster once hired.",
+          subsections: [
+            {
+              title: "Weeks 9–10: Master the 3 Core Interview Stories",
+              tasks: [
+                {
+                  id: "p3-t1",
+                  text: "Story 1 — Accuracy & Audit Trail: Explain how you verify portal payments against reference/invoice numbers with zero errors.",
+                  isMilestone: false,
+                  hasStarScratchpad: true,
+                  starLabel: "STAR Story 1 Scratchpad (Situation, Task, Action, Result)"
+                },
+                {
+                  id: "p3-t2",
+                  text: "Story 2 — Collections & Vendor Communication: Explain how you professionally follow up on unpaid invoices and coordinate vendor orders on the company card.",
+                  isMilestone: false,
+                  hasStarScratchpad: true,
+                  starLabel: "STAR Story 2 Scratchpad (Situation, Task, Action, Result)"
+                },
+                {
+                  id: "p3-t3",
+                  text: "Story 3 — Data Automation (Your Secret Weapon): Explain how you use SQL + Power BI + Excel to track open invoices, spot bottlenecks, and replace manual spreadsheet tracking.",
+                  isMilestone: false,
+                  hasStarScratchpad: true,
+                  starLabel: "STAR Story 3 Scratchpad (Situation, Task, Action, Result)"
+                }
+              ]
+            },
+            {
+              title: "Weeks 11–12: Land the Role & Plan Your Next Step",
+              tasks: [
+                {
+                  id: "p3-t4",
+                  text: "Milestone: Accept an entry/junior analyst or billing operations role (target range: $50k–$65k+ in Metro Atlanta).",
+                  isMilestone: true
+                },
+                {
+                  id: "p3-t5",
+                  text: "Months 4–6 (After Starting): Once settled in the new job, sit for the Microsoft PL-300 (Power BI Data Analyst) exam (~$165) to set up $70k–$85k+ Revenue or Financial Operations Analyst promotions within 1–2 years.",
+                  isMilestone: false
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    };
+
+    const STORAGE_KEY = "billing_finops_roadmap_v1";
+
+    // Default initial state
+    const getDefaultState = () => ({
+      checked: {},
+      notes: {},
+      starDrafts: {},
+      collapsedPhases: {},
+      openNotes: {},
+      openStars: { "p3-t1": true }, // Open first STAR pad by default for discoverability
+      appCounts: {
+        week5: 0,
+        week6: 0,
+        week7: 0,
+        week8: 0
+      },
+      activeFilter: "all",
+      darkMode: false
+    });
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return getDefaultState();
+        const parsed = JSON.parse(raw);
+        return {
+          ...getDefaultState(),
+          ...parsed,
+          appCounts: { ...getDefaultState().appCounts, ...(parsed.appCounts || {}) }
+        };
+      } catch (e) {
+        console.error("Failed to parse saved state:", e);
+        return getDefaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.error("Failed to save state:", e);
+      }
+    }
+
+    // Toast notification helper
+    function showToast(message, type = "success") {
+      const container = document.getElementById("toast-container");
+      const toast = document.createElement("div");
+      const accentClass = type === "success"
+        ? "border-emerald-600 bg-slate-900 text-white"
+        : "border-blue-600 bg-slate-900 text-white";
+
+      toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded border-l-4 ${accentClass} shadow-xl text-xs sm:text-sm font-medium transition-all duration-200 transform translate-y-2 opacity-0`;
+      toast.innerHTML = `
+        <span class="w-2 h-2 rounded-full ${type === "success" ? "bg-emerald-400" : "bg-blue-400"}"></span>
+        <span>${escapeHtml(message)}</span>
+      `;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove("translate-y-2", "opacity-0");
+      });
+
+      setTimeout(() => {
+        toast.classList.add("opacity-0", "translate-y-2");
+        setTimeout(() => toast.remove(), 220);
+      }, 2800);
+    }
+
+    function escapeHtml(str) {
+      if (!str) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // Apply Theme
+    function applyTheme() {
+      const html = document.documentElement;
+      if (state.darkMode) {
+        html.classList.add("dark");
+      } else {
+        html.classList.remove("dark");
+      }
+    }
+
+    // Render all Phases dynamically
+    function renderPhases() {
+      const container = document.getElementById("phases-container");
+      container.innerHTML = "";
+
+      ROADMAP_DATA.phases.forEach((phase) => {
+        const isCollapsed = !!state.collapsedPhases[phase.id];
+        const phaseStats = getPhaseStats(phase);
+
+        const section = document.createElement("section");
+        section.id = `section-${phase.id}`;
+        section.dataset.section = phase.id;
+        section.className = "bg-white dark:bg-slate-900 border-2 border-slate-900 dark:border-slate-700 rounded-md shadow-xs overflow-hidden transition-all";
+
+        // Phase Header (Collapsible Trigger)
+        const headerHtml = `
+          <div class="p-5 sm:p-6 bg-slate-50 dark:bg-slate-800/70 border-b ${isCollapsed ? "border-transparent" : "border-slate-200 dark:border-slate-800"}">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div class="flex items-start gap-3.5">
+                <span class="font-mono text-xs sm:text-sm font-bold px-2.5 py-1 bg-slate-900 text-white dark:bg-blue-600 rounded-xs shrink-0 mt-0.5">
+                  PHASE ${phase.number}
+                </span>
+                <div>
+                  <h2 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-white">
+                    ${escapeHtml(phase.title)}
+                  </h2>
+                  <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                    <span class="font-mono text-xs uppercase font-semibold tracking-wider text-blue-700 dark:text-blue-400 mr-1.5">Goal:</span>
+                    ${escapeHtml(phase.goal)}
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between md:justify-end gap-4 shrink-0 pt-2 md:pt-0 border-t md:border-t-0 border-slate-200 dark:border-slate-700">
+                <!-- Individual Phase Progress -->
+                <div class="w-40 sm:w-48">
+                  <div class="flex items-center justify-between text-xs font-mono tabular-nums mb-1">
+                    <span class="text-slate-600 dark:text-slate-400">${phaseStats.completed}/${phaseStats.total} Done</span>
+                    <span class="font-bold text-emerald-700 dark:text-emerald-400">${phaseStats.percent}%</span>
+                  </div>
+                  <div class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-xs overflow-hidden">
+                    <div id="progress-${phase.id}" class="h-full bg-emerald-600 progress-fill" style="width: ${phaseStats.percent}%"></div>
+                  </div>
+                </div>
+
+                <!-- Collapse/Expand Button -->
+                <button
+                  type="button"
+                  data-toggle-phase="${phase.id}"
+                  aria-expanded="${!isCollapsed}"
+                  aria-label="Toggle ${escapeHtml(phase.title)}"
+                  class="p-2 border border-slate-300 dark:border-slate-600 rounded hover:bg-slate-200/70 dark:hover:bg-slate-700 transition cursor-pointer text-slate-700 dark:text-slate-200"
+                >
+                  <svg class="w-4 h-4 transform transition-transform duration-200 ${isCollapsed ? "-rotate-90" : "rotate-0"}" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+
+        // Phase Body
+        let bodyHtml = `<div class="${isCollapsed ? "hidden" : "block"} divide-y divide-slate-200 dark:divide-slate-800">`;
+
+        phase.subsections.forEach((sub) => {
+          bodyHtml += `<div class="p-5 sm:p-6 space-y-4">`;
+          bodyHtml += `
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-sm sm:text-base font-bold uppercase tracking-wide font-mono text-slate-800 dark:text-slate-200 border-l-4 border-blue-600 pl-3">
+                ${escapeHtml(sub.title)}
+              </h3>
+            </div>
+          `;
+
+          // Interactive Weekly Application Counter inside Phase 2 Weeks 5-8
+          if (sub.hasAppCounter) {
+            const totalApps = Object.values(state.appCounts).reduce((a, b) => a + b, 0);
+            bodyHtml += `
+              <div class="bg-slate-50 dark:bg-slate-800/60 border border-slate-300 dark:border-slate-700 rounded p-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3 pb-2 border-b border-slate-200 dark:border-slate-700">
+                  <div>
+                    <span class="text-xs font-mono uppercase tracking-wider font-bold text-blue-700 dark:text-blue-400">
+                      Weekly Application Tracker
+                    </span>
+                    <p class="text-xs text-slate-600 dark:text-slate-400">Target: 10–15 quality applications per week (max 15/week tracked)</p>
+                  </div>
+                  <div class="text-xs font-mono font-bold px-2.5 py-1 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded tabular-nums">
+                    Total Sent: <span id="total-apps-count" class="text-emerald-700 dark:text-emerald-400">${totalApps}</span> / 60
+                  </div>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                  ${[5, 6, 7, 8].map((wk) => {
+                    const key = `week${wk}`;
+                    const count = state.appCounts[key] || 0;
+                    const hitTarget = count >= 10;
+                    return `
+                      <div class="bg-white dark:bg-slate-900 border ${hitTarget ? "border-emerald-500" : "border-slate-300 dark:border-slate-700"} rounded p-3 flex flex-col items-center justify-between">
+                        <span class="text-xs font-mono uppercase font-semibold text-slate-500 dark:text-slate-400 mb-1">Week ${wk}</span>
+                        <div class="flex items-center gap-2.5 my-1">
+                          <button type="button" data-app-week="${key}" data-app-delta="-1" aria-label="Decrease Week ${wk} applications" class="w-7 h-7 flex items-center justify-center rounded border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 font-mono font-bold text-sm cursor-pointer select-none">-</button>
+                          <span class="font-mono text-base font-bold tabular-nums w-8 text-center ${hitTarget ? "text-emerald-600 dark:text-emerald-400" : ""}">${count}</span>
+                          <button type="button" data-app-week="${key}" data-app-delta="1" aria-label="Increase Week ${wk} applications" class="w-7 h-7 flex items-center justify-center rounded border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 font-mono font-bold text-sm cursor-pointer select-none">+</button>
+                        </div>
+                        <span class="text-[11px] font-mono ${hitTarget ? "text-emerald-600 dark:text-emerald-400 font-semibold" : "text-slate-400"}">
+                          ${count}/15 apps
+                        </span>
+                      </div>
+                    `;
+                  }).join("")}
+                </div>
+              </div>
+            `;
+          }
+
+          // Tasks List
+          bodyHtml += `<ul class="space-y-3">`;
+          sub.tasks.forEach((task) => {
+            const isChecked = !!state.checked[task.id];
+            const noteVal = state.notes[task.id] || "";
+            const isNoteOpen = !!state.openNotes[task.id] || noteVal.trim().length > 0;
+            const starVal = state.starDrafts[task.id] || "";
+            const isStarOpen = !!state.openStars[task.id] || starVal.trim().length > 0;
+
+            bodyHtml += `
+              <li class="border ${task.isMilestone ? "border-emerald-600/40 bg-emerald-50/40 dark:bg-emerald-950/15" : "border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900"} rounded p-3.5 sm:p-4 transition">
+                <div class="flex items-start justify-between gap-3">
+                  <label class="flex items-start gap-3.5 cursor-pointer select-none flex-1">
+                    <input type="checkbox" data-task-id="${task.id}" ${isChecked ? "checked" : ""} class="swiss-checkbox mt-0.5 task-checkbox" />
+                    <div class="flex-1 text-sm sm:text-[15px] leading-relaxed ${isChecked ? "line-through text-slate-400 dark:text-slate-500" : "text-slate-800 dark:text-slate-100"}">
+                      ${task.isMilestone ? `<span class="inline-block font-mono text-[11px] uppercase tracking-wider font-bold px-1.5 py-0.5 mr-1.5 rounded-xs bg-emerald-600 text-white align-baseline">Milestone</span>` : ""}
+                      <span>${escapeHtml(task.text.replace(/^Milestone:\s*/i, ""))}</span>
+                    </div>
+                  </label>
+
+                  <!-- Action buttons for Note / STAR Scratchpad -->
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    ${task.hasStarScratchpad ? `
+                      <button
+                        type="button"
+                        data-toggle-star="${task.id}"
+                        class="px-2.5 py-1 text-xs font-mono font-semibold rounded border ${isStarOpen ? "bg-blue-600 text-white border-blue-600" : "border-blue-300 dark:border-blue-800 text-blue-700 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/50"} transition cursor-pointer"
+                      >
+                        STAR Draft
+                      </button>
+                    ` : ""}
+                    <button
+                      type="button"
+                      data-toggle-note="${task.id}"
+                      class="px-2.5 py-1 text-xs font-mono rounded border ${noteVal.trim() ? "border-amber-500 text-amber-700 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/30 font-semibold" : "border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"} transition cursor-pointer"
+                    >
+                      ${noteVal.trim() ? "Note ✓" : "+ Note"}
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Expandable STAR Story Scratchpad (for Phase 3 Interview Stories) -->
+                ${task.hasStarScratchpad ? `
+                  <div id="star-box-${task.id}" class="${isStarOpen ? "block" : "hidden"} mt-3 pt-3 border-t border-slate-200 dark:border-slate-800">
+                    <label for="star-input-${task.id}" class="block text-xs font-mono uppercase tracking-wider font-semibold text-blue-700 dark:text-blue-400 mb-1.5">
+                      ${escapeHtml(task.starLabel)}
+                    </label>
+                    <textarea
+                      id="star-input-${task.id}"
+                      data-star-id="${task.id}"
+                      rows="3"
+                      placeholder="• Situation: Context at the print shop / billing workflow...&#10;• Task: What needed reconciliation, follow-up, or tracking...&#10;• Action: Specific steps using Excel / SQL / Power BI / portal matching...&#10;• Result: Zero errors, faster turnaround, or quantified time saved..."
+                      class="w-full text-xs sm:text-sm font-sans bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded p-2.5 text-slate-800 dark:text-slate-200 focus:outline-none focus:border-blue-600"
+                    >${escapeHtml(starVal)}</textarea>
+                  </div>
+                ` : ""}
+
+                <!-- Expandable Personal Notes Field -->
+                <div id="note-box-${task.id}" class="${isNoteOpen ? "block" : "hidden"} mt-3 pt-3 border-t border-slate-200 dark:border-slate-800">
+                  <label for="note-input-${task.id}" class="block text-xs font-mono uppercase tracking-wider font-semibold text-slate-500 dark:text-slate-400 mb-1.5">
+                    Personal Notes / Links / Dates
+                  </label>
+                  <textarea
+                    id="note-input-${task.id}"
+                    data-note-id="${task.id}"
+                    rows="2"
+                    placeholder="Add certification date, portfolio URL, recruiter contact, or progress notes..."
+                    class="w-full text-xs sm:text-sm font-sans bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded p-2.5 text-slate-800 dark:text-slate-200 focus:outline-none focus:border-emerald-600"
+                  >${escapeHtml(noteVal)}</textarea>
+                </div>
+              </li>
+            `;
+          });
+          bodyHtml += `</ul></div>`;
+        });
+
+        bodyHtml += `</div>`;
+        section.innerHTML = headerHtml + bodyHtml;
+        container.appendChild(section);
+      });
+
+      syncDeadlineCheckboxes();
+      updateAllProgressIndicators();
+      applyActiveFilter();
+    }
+
+    // Sync Quick Summary Deadline Checkboxes with state
+    function syncDeadlineCheckboxes() {
+      ROADMAP_DATA.deadlines.forEach((dl) => {
+        const cb = document.querySelector(`.task-checkbox[data-task-id="${dl.id}"]`);
+        if (cb) {
+          cb.checked = !!state.checked[dl.id];
+          const textEl = cb.closest("label").querySelector(".task-text");
+          if (textEl) {
+            if (cb.checked) {
+              textEl.classList.add("line-through", "text-slate-400", "dark:text-slate-500");
+            } else {
+              textEl.classList.remove("line-through", "text-slate-400", "dark:text-slate-500");
+            }
+          }
+        }
+      });
+    }
+
+    // Calculate stats for a single phase
+    function getPhaseStats(phase) {
+      let total = 0;
+      let completed = 0;
+      phase.subsections.forEach((sub) => {
+        sub.tasks.forEach((t) => {
+          total++;
+          if (state.checked[t.id]) completed++;
+        });
+      });
+      const percent = total === 0 ? 0 : Math.round((completed / total) * 100);
+      return { total, completed, percent };
+    }
+
+    // Update overall progress bar & deadlines counter
+    function updateAllProgressIndicators() {
+      // Total tasks = 3 quick deadlines + 13 phase tasks = 16 total checkable items
+      let totalTasks = ROADMAP_DATA.deadlines.length;
+      let completedTasks = ROADMAP_DATA.deadlines.filter((d) => !!state.checked[d.id]).length;
+
+      // Update Deadlines counter
+      const dlCounter = document.getElementById("deadlines-counter");
+      if (dlCounter) {
+        dlCounter.textContent = `${completedTasks} / ${ROADMAP_DATA.deadlines.length} Deadlines Met`;
+      }
+
+      // Add Phase tasks & update individual phase bars
+      ROADMAP_DATA.phases.forEach((phase) => {
+        const stats = getPhaseStats(phase);
+        totalTasks += stats.total;
+        completedTasks += stats.completed;
+
+        const bar = document.getElementById(`progress-${phase.id}`);
+        if (bar) {
+          bar.style.width = `${stats.percent}%`;
+        }
+      });
+
+      const overallPercent = totalTasks === 0 ? 0 : Math.round((completedTasks / totalTasks) * 100);
+      document.getElementById("overall-fraction").textContent = `${completedTasks} / ${totalTasks} Tasks`;
+      document.getElementById("overall-percent").textContent = `${overallPercent}%`;
+      document.getElementById("overall-progress-bar").style.width = `${overallPercent}%`;
+    }
+
+    // Apply Quick Filter Tabs
+    function applyActiveFilter() {
+      const filter = state.activeFilter || "all";
+
+      // Update tab button styles
+      document.querySelectorAll(".filter-tab").forEach((btn) => {
+        const isMatch = btn.dataset.filter === filter;
+        if (isMatch) {
+          btn.className = "filter-tab px-3 py-1.5 text-xs font-mono font-semibold rounded border transition whitespace-nowrap cursor-pointer bg-slate-900 text-white border-slate-900 dark:bg-white dark:text-slate-900 dark:border-white";
+        } else {
+          btn.className = "filter-tab px-3 py-1.5 text-xs font-mono font-medium rounded border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition whitespace-nowrap cursor-pointer";
+        }
+      });
+
+      // Show/Hide sections
+      const allSections = document.querySelectorAll("[data-section]");
+      allSections.forEach((sec) => {
+        if (filter === "all" || sec.dataset.section === filter) {
+          sec.classList.remove("hidden");
+        } else {
+          sec.classList.add("hidden");
+        }
+      });
+    }
+
+    // Generate clean Notion-Ready Markdown reflecting current check states & notes
+    function generateNotionMarkdown() {
+      const lines = [];
+      lines.push("# Billing & Financial Operations Career Roadmap");
+      lines.push("");
+
+      lines.push("## Quick Summary Deadlines");
+      ROADMAP_DATA.deadlines.forEach((dl) => {
+        const mark = state.checked[dl.id] ? "x" : " ";
+        lines.push(`- [${mark}] **${dl.date}:** ${dl.text}`);
+      });
+      lines.push("");
+
+      ROADMAP_DATA.phases.forEach((phase) => {
+        lines.push(`## ${phase.title}`);
+        lines.push(`> **Goal:** ${phase.goal}`);
+        lines.push("");
+
+        phase.subsections.forEach((sub) => {
+          lines.push(`### ${sub.title}`);
+          if (sub.hasAppCounter) {
+            const c = state.appCounts;
+            lines.push(`- Weekly Application Progress: Week 5 (${c.week5}/15) | Week 6 (${c.week6}/15) | Week 7 (${c.week7}/15) | Week 8 (${c.week8}/15)`);
+          }
+          sub.tasks.forEach((t) => {
+            const mark = state.checked[t.id] ? "x" : " ";
+            lines.push(`- [${mark}] ${t.text}`);
+            if (state.notes[t.id] && state.notes[t.id].trim()) {
+              lines.push(`  - *Note:* ${state.notes[t.id].trim().replace(/\n/g, " ")}`);
+            }
+            if (state.starDrafts[t.id] && state.starDrafts[t.id].trim()) {
+              lines.push(`  - *STAR Draft:* ${state.starDrafts[t.id].trim().replace(/\n/g, " | ")}`);
+            }
+          });
+          lines.push("");
+        });
+      });
+
+      return lines.join("\n");
+    }
+
+    // Copy to clipboard using execCommand('copy') fallback per iframe compatibility
+    function copyNotionMarkdown() {
+      const markdown = generateNotionMarkdown();
+      const textarea = document.createElement("textarea");
+      textarea.value = markdown;
+      textarea.style.position = "fixed";
+      textarea.style.left = "-9999px";
+      textarea.style.top = "0";
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+
+      try {
+        const successful = document.execCommand("copy");
+        if (successful) {
+          showToast("Copied Notion-ready markdown checklist to clipboard!");
+        } else {
+          showToast("Unable to copy automatically. Please try again.", "info");
+        }
+      } catch (err) {
+        console.error("Clipboard copy failed:", err);
+        showToast("Clipboard copy failed.", "info");
+      } finally {
+        document.body.removeChild(textarea);
+      }
+    }
+
+    // Global Event Delegation
+    document.addEventListener("change", (e) => {
+      if (e.target.classList.contains("task-checkbox")) {
+        const taskId = e.target.dataset.taskId;
+        state.checked[taskId] = e.target.checked;
+        saveState();
+        renderPhases();
+      }
+    });
+
+    document.addEventListener("input", (e) => {
+      if (e.target.dataset.noteId) {
+        const id = e.target.dataset.noteId;
+        state.notes[id] = e.target.value;
+        saveState();
+      }
+      if (e.target.dataset.starId) {
+        const id = e.target.dataset.starId;
+        state.starDrafts[id] = e.target.value;
+        saveState();
+      }
+    });
+
+    document.addEventListener("click", (e) => {
+      // Filter tabs
+      const filterBtn = e.target.closest(".filter-tab");
+      if (filterBtn) {
+        state.activeFilter = filterBtn.dataset.filter;
+        saveState();
+        applyActiveFilter();
+        return;
+      }
+
+      // Collapse / Expand Phase
+      const togglePhaseBtn = e.target.closest("[data-toggle-phase]");
+      if (togglePhaseBtn) {
+        const phaseId = togglePhaseBtn.dataset.togglePhase;
+        state.collapsedPhases[phaseId] = !state.collapsedPhases[phaseId];
+        saveState();
+        renderPhases();
+        return;
+      }
+
+      // Toggle Note Box
+      const toggleNoteBtn = e.target.closest("[data-toggle-note]");
+      if (toggleNoteBtn) {
+        const taskId = toggleNoteBtn.dataset.toggleNote;
+        state.openNotes[taskId] = !state.openNotes[taskId];
+        saveState();
+        const box = document.getElementById(`note-box-${taskId}`);
+        if (box) {
+          box.classList.toggle("hidden");
+          if (!box.classList.contains("hidden")) {
+            box.querySelector("textarea")?.focus();
+          }
+        }
+        return;
+      }
+
+      // Toggle STAR Scratchpad
+      const toggleStarBtn = e.target.closest("[data-toggle-star]");
+      if (toggleStarBtn) {
+        const taskId = toggleStarBtn.dataset.toggleStar;
+        state.openStars[taskId] = !state.openStars[taskId];
+        saveState();
+        renderPhases();
+        return;
+      }
+
+      // Weekly Application Counter +/- buttons
+      const appBtn = e.target.closest("[data-app-week]");
+      if (appBtn) {
+        const weekKey = appBtn.dataset.appWeek;
+        const delta = parseInt(appBtn.dataset.appDelta, 10);
+        const current = state.appCounts[weekKey] || 0;
+        const next = Math.max(0, Math.min(15, current + delta));
+        state.appCounts[weekKey] = next;
+        saveState();
+        renderPhases();
+        return;
+      }
+    });
+
+    // Header Action Buttons
+    document.getElementById("copy-notion-btn").addEventListener("click", copyNotionMarkdown);
+
+    document.getElementById("theme-toggle-btn").addEventListener("click", () => {
+      state.darkMode = !state.darkMode;
+      saveState();
+      applyTheme();
+    });
+
+    // Reset Modal Controls
+    const resetModal = document.getElementById("reset-modal");
+    document.getElementById("open-reset-btn").addEventListener("click", () => {
+      resetModal.classList.remove("hidden");
+      resetModal.classList.add("flex");
+    });
+
+    document.getElementById("cancel-reset-btn").addEventListener("click", () => {
+      resetModal.classList.add("hidden");
+      resetModal.classList.remove("flex");
+    });
+
+    document.getElementById("confirm-reset-btn").addEventListener("click", () => {
+      const keepDark = state.darkMode;
+      state = { ...getDefaultState(), darkMode: keepDark };
+      saveState();
+      renderPhases();
+      resetModal.classList.add("hidden");
+      resetModal.classList.remove("flex");
+      showToast("All roadmap progress and notes have been reset.", "info");
+    });
+
+    // Initial Boot
+    applyTheme();
+    renderPhases();
+  </script>
+</body>
+</html>
